@@ -1,0 +1,124 @@
+# StaffModeration+ Configuration
+
+messages:
+  prefix: "&8[&cStaffMod&8]&r "
+  no-permission: "&cYou don't have permission to use this command."
+  player-only: "&cThis command can only be executed by a player."
+  player-not-found: "&cPlayer not found."
+  invalid-usage: "&cInvalid usage. &7%usage%"
+  invalid-duration: "&cInvalid duration format. Use: 1s, 5m, 2h, 3d, 1w, 30d"
+  maintenance-enabled: "&8[&cStaffMod&8] &cServer is now in maintenance mode."
+  maintenance-disabled: "&8[&cStaffMod&8] &aMaintenance mode has been disabled."
+  kick-message: "&c&lKicked\n&7You have been kicked from the server.\n&7Reason: %reason%"
+  kick-broadcast: "&8[&cStaffMod&8] &c%player% &7was kicked by &f%staff% &7(%reason%&7)"
+  warn-target: "&cYou have been warned by &f%staff%&c.\n&7Reason: %reason%"
+  staff-broadcast: "&8[&cStaff Broadcast&8] &f%message%"
+  silent-punishment: "&8[&cStaffMod&8] &7[Silent] &f%player% &7was punished by &f%staff% &7(%reason%&7)"
+
+voice-announce:
+  # Master toggle for the /voiceannounce feature.
+  enabled: true
+  messages:
+    not-connected: "&cSimple Voice Chat is not installed on this server."
+    enabled: "&aVoice announce enabled. Everyone can hear you!"
+    disabled: "&cVoice announce disabled."
+    enabled-other: "&aVoice announce enabled for &f%player%&a."
+    disabled-other: "&cVoice announce disabled for &f%player%&c."
+    list-header: "&7Active voice announcers:"
+    list-entry: "&8- &f%player%"
+    list-empty: "&7No one is currently voice announcing."
+
+invsee:
+  opened: "&aOpened the inventory of &f%player%&a."
+  synced: "&aInventory of &f%player% &asynced."
+  target-offline: "&cThat player went offline. Inventory changes were discarded."
+  cannot-open-self: "&cYou cannot open your own inventory."
+
+socialspy:
+  enabled: "&aSocialSpy &aENABLED. &7You now see all chat and commands."
+  disabled: "&cSocialSpy &cDISABLED."
+
+seen:
+  header: "&8--- &cSeen: &f%player% &8---"
+  status: " &8> &7Status: &f%status%"
+  first-seen: " &8> &7First seen: &f%time% &8(%ago%)"
+  last-seen: " &8> &7Last seen: &f%time% &8(%ago%)"
+  last-ip: " &8> &7Last IP: &f%ip%"
+  online-text: "&aOnline"
+  offline-text: "&cOffline"
+  unknown-text: "Unknown"
+
+freeze:
+  block-interactions: true
+  actionbar: true
+  logout-notify: "&c%player% &7logged out while frozen!"
+  freeze-message:
+    - "&c&l▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+    - "&c&l            YOU HAVE BEEN FROZEN"
+    - "&c&l▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+    - "&7You are now frozen by a staff member."
+    - "&7Do not log out or you will be banned."
+    - "&c&l▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+  unfreeze-message:
+    - "&a&l▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+    - "&a&l        YOU HAVE BEEN UNFROZEN"
+    - "&a&l▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+
+punishments:
+  broadcast: true
+  store-offline: true
+  tempban-kick: "&cYou have been temporarily banned.\n&7Reason: %reason%\n&7Duration: %duration%\n&7Expires: %expires%"
+  ban-kick: "&cYou have been permanently banned.\n&7Reason: %reason%"
+  banip-kick: "&cYour IP address has been banned.\n&7Reason: %reason%"
+  ban-broadcast: "&8[&cStaffMod&8] &c%player% &7was permanently banned by &f%staff% &7(%reason%&7)"
+  tempban-broadcast: "&8[&cStaffMod&8] &c%player% &7was temp-banned by &f%staff% &7(%duration%) (%reason%&7)"
+  banip-broadcast: "&8[&cStaffMod&8] &c%player% &7was IP-banned by &f%staff% &7(%reason%&7)"
+  tempbanip-broadcast: "&8[&cStaffMod&8] &c%player% &7was IP temp-banned by &f%staff% &7(%duration%) (%reason%&7)"
+
+maintenance:
+  kick-message: "&c&lMaintenance\n&7The server is currently under maintenance.\n&7Check back later."
+  motd: "&c&lMAINTENANCE MODE &7- &f%server%"
+  # Maintenance mode state and the whitelist are persisted in maintenance.yml
+  # Whitelisted players can join during maintenance without the staffmod.bypass permission.
+  # Manage with: /maintenance whitelist <add|remove|list> [player]
+
+webhook:
+  # Discord webhook URL for staff action logs. Leave empty to disable.
+  url: ""
+  # Bot avatar image URL (supports .gif for animated). Leave empty for default Steve head.
+  # To use your own: upload the image to Discord, right-click > Copy Link, paste here.
+  avatar: "https://media.discordapp.net/attachments/1530956435297669150/1533395917129126048/Itachi_GIF.gif?ex=6a7055bb&is=6a6f043b&hm=7babe0e149f5c83b5c87c7767e6e40a521dd9528520daf9c29a326790bc8f282&="
+  messages:
+    set: "&aDiscord webhook set."
+    cleared: "&cDiscord webhook removed."
+    invalid: "&cInvalid Discord webhook URL."
+    not-set: "&cNo webhook is configured. Use &f/setwebhook <url>"
+    status: "&7Current webhook: &f%url%"
+    test-sent: "&aTest message sent to the webhook."
+
+alts:
+  # Tracks player IPs on login so /alts works for offline players too.
+  track-ips: true
+
+web-panel:
+  enabled: false
+  host: "127.0.0.1"
+  port: 8765
+  token: "change-me"
+
+anti-dupe:
+  enabled: true
+  drop-quit-window-seconds: 30
+  auto-rollback: true
+  notify-staff: true
+  # Compares a player's inventory on join against the state when they quit.
+  # Any items gained while offline are flagged as a dupe attempt and rolled back.
+  rollback-on-join: true
+
+chat-filter:
+  banned-words:
+    - "badword1"
+    - "badword2"
+  replacements:
+    "hello": "hi"
+    "world": "earth"

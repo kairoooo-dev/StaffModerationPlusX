@@ -1,0 +1,284 @@
+name: StaffModerationPlus
+version: 2.2.0
+main: com.staffmod.StaffModerationPlus
+api-version: 1.21
+description: Advanced staff moderation toolkit for Paper servers
+author: StaffModDev
+softdepend: [voicechat]
+
+commands:
+  freeze:
+    description: Freeze a player in place
+    usage: /<command> <player>
+    permission: staffmod.freeze
+  tempban:
+    description: Temporarily ban a player
+    usage: /<command> <player> <duration> [reason]
+    permission: staffmod.tempban
+  tempbanip:
+    description: Temporarily ban a player's IP address
+    usage: /<command> <player> <duration> [reason]
+    permission: staffmod.tempbanip
+  ban:
+    description: Permanently ban a player
+    usage: /<command> <player> [reason]
+    permission: staffmod.ban
+  banip:
+    description: Permanently ban a player's IP address
+    usage: /<command> <player> [reason]
+    permission: staffmod.banip
+  kick:
+    description: Kick a player from the server
+    usage: /<command> <player> [reason]
+    permission: staffmod.kick
+  maintenance:
+    description: Toggle or check maintenance mode
+    usage: /<command> [on|off|status]
+    permission: staffmod.maintenance
+  staffmod:
+    description: StaffModeration+ admin command
+    usage: /<command> [reload]
+    aliases: [staffmodplus]
+    permission: staffmod.admin
+  staffgui:
+    description: Open the staff GUI panel
+    usage: /<command>
+    permission: staffmod.gui
+  unban:
+    description: Unban a player
+    usage: /<command> <player>
+    permission: staffmod.unban
+  unbanip:
+    description: Unban a player's IP address
+    usage: /<command> <player>
+    permission: staffmod.unbanip
+  history:
+    description: View a player's punishment history
+    usage: /<command> <player>
+    permission: staffmod.history
+  staffchat:
+    description: Toggle staff chat or send a message
+    usage: /<command> [message]
+    aliases: [sc]
+    permission: staffmod.staffchat
+  report:
+    description: Report a player to staff
+    usage: /<command> <player> <reason>
+    permission: staffmod.report
+  reports:
+    description: View open reports
+    usage: /<command>
+    permission: staffmod.reports
+  stafflist:
+    description: List online staff members
+    usage: /<command>
+    aliases: [staff]
+    permission: staffmod.stafflist
+  vanish:
+    description: Toggle vanish mode
+    usage: /<command>
+    aliases: [v]
+    permission: staffmod.vanish
+  clearchat:
+    description: Clear the chat
+    usage: /<command>
+    aliases: [cc]
+    permission: staffmod.clearchat
+  lockchat:
+    description: Toggle chat lock
+    usage: /<command>
+    permission: staffmod.lockchat
+  slowchat:
+    description: Set or disable slow chat
+    usage: /<command> <seconds|off>
+    permission: staffmod.slowchat
+  warn:
+    description: Warn a player
+    usage: /<command> <player> [reason]
+    permission: staffmod.warn
+  alts:
+    description: Check alt accounts for a player
+    usage: /<command> <player>
+    permission: staffmod.alts
+  note:
+    description: Add a note to a player
+    usage: /<command> <player> <text>
+    permission: staffmod.note
+  ipview:
+    description: View IP and connection info for a player
+    usage: /<command> <player>
+    permission: staffmod.ipview
+  staffbroadcast:
+    description: Broadcast a message as staff
+    usage: /<command> <message>
+    permission: staffmod.broadcast
+  voiceannounce:
+    description: Broadcast your voice to all players via Simple Voice Chat
+    usage: /<command> [player] [on|off|toggle]
+    aliases: [va]
+    permission: staffmod.voiceannounce
+  invsee:
+    description: View and edit a player's inventory
+    usage: /<command> <player>
+    permission: staffmod.invsee
+  socialspy:
+    description: Toggle spying on player chat and commands
+    usage: /<command>
+    permission: staffmod.socialspy
+  seen:
+    description: Check when a player was last online
+    usage: /<command> <player>
+    permission: staffmod.seen
+  setwebhook:
+    description: Set the Discord webhook used for staff action logs
+    usage: /<command> [url|off|test]
+    aliases: [webhook]
+    permission: staffmod.webhook
+  license:
+    description: View or manage the plugin license
+    usage: /<command> [set|reload|info|check]
+    permission: staffmod.license
+
+permissions:
+  staffmod.*:
+    description: All StaffModeration+ permissions
+    default: op
+    children:
+      staffmod.freeze: true
+      staffmod.tempban: true
+      staffmod.tempbanip: true
+      staffmod.ban: true
+      staffmod.banip: true
+      staffmod.kick: true
+      staffmod.maintenance: true
+      staffmod.notify: true
+      staffmod.admin: true
+      staffmod.gui: true
+      staffmod.unban: true
+      staffmod.unbanip: true
+      staffmod.history: true
+      staffmod.staffchat: true
+      staffmod.report: true
+      staffmod.reports: true
+      staffmod.stafflist: true
+      staffmod.vanish: true
+      staffmod.clearchat: true
+      staffmod.lockchat: true
+      staffmod.slowchat: true
+      staffmod.warn: true
+      staffmod.alts: true
+      staffmod.note: true
+      staffmod.ipview: true
+      staffmod.broadcast: true
+      staffmod.voiceannounce: true
+      staffmod.invsee: true
+      staffmod.socialspy: true
+      staffmod.seen: true
+      staffmod.webhook: true
+      staffmod.license: true
+      staffmod.antidupe.notify: true
+  staffmod.freeze:
+    description: Allows using /freeze
+    default: op
+  staffmod.tempban:
+    description: Allows using /tempban
+    default: op
+  staffmod.tempbanip:
+    description: Allows using /tempbanip
+    default: op
+  staffmod.ban:
+    description: Allows using /ban
+    default: op
+  staffmod.banip:
+    description: Allows using /banip
+    default: op
+  staffmod.kick:
+    description: Allows using /kick
+    default: op
+  staffmod.maintenance:
+    description: Allows using /maintenance
+    default: op
+  staffmod.notify:
+    description: Receive staff notifications
+    default: op
+  staffmod.admin:
+    description: Access to /staffmod reload
+    default: op
+  staffmod.bypass:
+    description: Bypass freeze and maintenance
+    default: op
+  staffmod.gui:
+    description: Access to /staffgui
+    default: op
+  staffmod.unban:
+    description: Allows using /unban
+    default: op
+  staffmod.unbanip:
+    description: Allows using /unbanip
+    default: op
+  staffmod.history:
+    description: Allows using /history
+    default: op
+  staffmod.staffchat:
+    description: Allows using /staffchat
+    default: op
+  staffmod.report:
+    description: Allows using /report
+    default: true
+  staffmod.reports:
+    description: Allows using /reports
+    default: op
+  staffmod.stafflist:
+    description: Allows using /stafflist
+    default: true
+  staffmod.vanish:
+    description: Allows using /vanish
+    default: op
+  staffmod.clearchat:
+    description: Allows using /clearchat
+    default: op
+  staffmod.lockchat:
+    description: Allows using /lockchat
+    default: op
+  staffmod.slowchat:
+    description: Allows using /slowchat
+    default: op
+  staffmod.warn:
+    description: Allows using /warn
+    default: op
+  staffmod.alts:
+    description: Allows using /alts
+    default: op
+  staffmod.note:
+    description: Allows using /note
+    default: op
+  staffmod.ipview:
+    description: Allows using /ipview
+    default: op
+  staffmod.broadcast:
+    description: Allows using /staffbroadcast
+    default: op
+  staffmod.voiceannounce:
+    description: Allows broadcasting your voice to all players with /voiceannounce
+    default: op
+  staffmod.invsee:
+    description: Allows using /invsee
+    default: op
+  staffmod.socialspy:
+    description: Allows using /socialspy
+    default: op
+  staffmod.seen:
+    description: Allows using /seen
+    default: op
+  staffmod.webhook:
+    description: Allows using /setwebhook
+    default: op
+  staffmod.license:
+    description: Allows viewing and managing the plugin license
+    default: op
+  staffmod.vanish.see:
+    description: Allows seeing vanished players
+    default: op
+  staffmod.antidupe.notify:
+    description: Receive anti-dupe notifications
+    default: op

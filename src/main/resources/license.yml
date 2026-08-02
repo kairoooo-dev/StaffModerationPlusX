@@ -1,0 +1,23 @@
+# StaffModerationPlus License
+# Get your license key from: https://licensegenerator-ten.vercel.app/
+# Without a valid license, the plugin will not start.
+
+license:
+  # Your license key (format: XXXXX-XXXXX-XXXXX-XXXXX-XXXXX)
+  key: "XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"
+
+  # License holder name (for display purposes)
+  holder: ""
+
+  # Server IP this license is registered to (optional, for display)
+  server: ""
+
+  # Expiry date (yyyy-MM-dd) or "never" for lifetime
+  expires: "never"
+
+  # Allowed features: "all" or a list like ["ban", "kick", "webhook"]
+  features:
+    - "all"
+
+  # Auto-generated checksum (do not edit)
+  checksum: ""

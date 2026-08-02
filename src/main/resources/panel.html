@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffModeration+ Panel</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #101418; color: #f5f7fa; }
+    main { max-width: 980px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 26px; margin: 0 0 18px; }
+    .toolbar, .player, .server { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .toolbar { margin-bottom: 16px; }
+    input, button { border: 1px solid #3b4652; border-radius: 6px; padding: 10px; background: #171d24; color: #f5f7fa; }
+    button { cursor: pointer; background: #2d6cdf; border-color: #2d6cdf; }
+    button.secondary { background: #27313c; border-color: #3b4652; }
+    .server { justify-content: space-between; padding: 14px; border: 1px solid #2a333d; border-radius: 8px; margin-bottom: 16px; background: #151b22; }
+    .player { justify-content: space-between; padding: 12px; border: 1px solid #2a333d; border-radius: 8px; margin-bottom: 10px; background: #151b22; }
+    .label { color: #aeb8c2; font-size: 12px; text-transform: uppercase; }
+    .meta { color: #aeb8c2; font-size: 13px; margin-top: 4px; }
+    .online { color: #41d37e; font-weight: 700; }
+    #status { color: #aeb8c2; min-height: 20px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>StaffModeration+ Panel</h1>
+  <div class="toolbar">
+    <input id="token" type="password" placeholder="Web panel token">
+    <button onclick="loadPanel()">Refresh</button>
+    <span id="status"></span>
+  </div>
+  <div id="server" class="server">
+    <div>
+      <div class="label">Server Connected</div>
+      <strong>Enter token and refresh</strong>
+      <div class="meta">Waiting for server status</div>
+    </div>
+  </div>
+  <div id="players"></div>
+</main>
+<script>
+  async function loadPanel() {
+    await Promise.all([loadServer(), loadPlayers()]);
+  }
+
+  async function loadServer() {
+    const token = document.getElementById('token').value;
+    const response = await fetch('/api/server?token=' + encodeURIComponent(token));
+    if (!response.ok) return;
+    const server = await response.json();
+    document.getElementById('server').innerHTML = `
+      <div>
+        <div class="label">Server Connected</div>
+        <strong>${escapeHtml(server.name)}</strong>
+        <div class="meta">${escapeHtml(server.address)} - ${escapeHtml(server.version)}</div>
+      </div>
+      <div><span class="online">${server.onlinePlayers}</span> / ${server.maxPlayers} players</div>`;
+  }
+
+  async function loadPlayers() {
+    const token = document.getElementById('token').value;
+    const status = document.getElementById('status');
+    status.textContent = 'Loading...';
+    const response = await fetch('/api/players?token=' + encodeURIComponent(token));
+    if (!response.ok) {
+      status.textContent = 'Unauthorized or unavailable.';
+      return;
+    }
+    const players = await response.json();
+    document.getElementById('players').innerHTML = players.map(renderPlayer).join('');
+    status.textContent = players.length + ' online player(s)';
+  }
+
+  function renderPlayer(player) {
+    const frozen = player.frozen ? 'Frozen' : 'Active';
+    return `<div class="player">
+      <div><strong>${escapeHtml(player.name)}</strong><div class="meta">${escapeHtml(player.world)} - ${player.ping}ms - ${frozen}</div></div>
+      <div>
+        <button onclick="act('message','${escapeAttr(player.name)}')">Message</button>
+        <button class="secondary" onclick="act('freeze','${escapeAttr(player.name)}')">Freeze</button>
+        <button class="secondary" onclick="act('unfreeze','${escapeAttr(player.name)}')">Unfreeze</button>
+        <button class="secondary" onclick="act('kick','${escapeAttr(player.name)}')">Kick</button>
+      </div>
+    </div>`;
+  }
+
+  async function act(action, player) {
+    const token = document.getElementById('token').value;
+    let message = '';
+    if (action === 'message' || action === 'kick') {
+      message = prompt(action === 'kick' ? 'Kick reason' : 'Message') || '';
+    }
+    const body = new URLSearchParams({ action, player, message });
+    const response = await fetch('/action', {
+      method: 'POST',
+      headers: { 'X-StaffMod-Token': token, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body
+    });
+    document.getElementById('status').textContent = await response.text();
+    loadPanel();
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  }
+
+  function escapeAttr(value) {
+    return escapeHtml(value).replace(/`/g, '&#96;');
+  }
+</script>
+</body>
+</html>
